@@ -76,20 +76,20 @@ export class Config {
     return process.env.BRAVE_SEARCH_API_KEY;
   }
 
-  static get SUPABASE_API_KEY(): string {
-    if (!process.env.SUPABASE_API_KEY) {
-      throw new Error("SUPABASE_API_KEY is not set");
+  static get SUPABASE_PUBLISHABLE_KEY(): string {
+    if (!process.env.SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error("SUPABASE_PUBLISHABLE_KEY is not set");
     }
 
-    return process.env.SUPABASE_API_KEY;
+    return process.env.SUPABASE_PUBLISHABLE_KEY;
   }
 
-  static get SUPABASE_SERVICE_KEY(): string {
-    if (!process.env.SUPABASE_SERVICE_KEY) {
-      throw new Error("SUPABASE_SERVICE_KEY is not set");
+  static get SUPABASE_SECRET_KEY(): string {
+    if (!process.env.SUPABASE_SECRET_KEY) {
+      throw new Error("SUPABASE_SECRET_KEY is not set");
     }
 
-    return process.env.SUPABASE_SERVICE_KEY;
+    return process.env.SUPABASE_SECRET_KEY;
   }
 
   static get SUPABASE_URL(): string {
@@ -213,14 +213,14 @@ export class Config {
     return process.env.LIFEFORCE_AUTH_TOKEN;
   }
 
-  static get TRANSMISION_PORT(): number {
-    if (!process.env.TRANSMISION_PORT) {
-      throw new Error("TRANSMISION_PORT is not set");
+  static get TRANSMISSION_PORT(): number {
+    if (!process.env.TRANSMISSION_PORT) {
+      throw new Error("TRANSMISSION_PORT is not set");
     }
 
-    const int = parseInt(process.env.TRANSMISION_PORT, 10);
+    const int = parseInt(process.env.TRANSMISSION_PORT, 10);
     if (isNaN(int)) {
-      throw new Error("TRANSMISION_PORT is not a number");
+      throw new Error("TRANSMISSION_PORT is not a number");
     }
 
     return int;
@@ -238,8 +238,8 @@ export class Config {
     return process.env.TRANSMISSION_USER;
   }
 
-  static get TRANSMISION_PASS(): string | undefined {
-    return process.env.TRANSMISION_PASS;
+  static get TRANSMISSION_PASS(): string | undefined {
+    return process.env.TRANSMISSION_PASS;
   }
 
   static get OPENAI_API_KEY(): string {

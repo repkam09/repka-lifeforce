@@ -18,6 +18,7 @@ import { createMCPServer } from "./mcp";
 import { SSODebug } from "./plugins/saml";
 import { sendAdminNotification } from "./utils/notification";
 import { Logging } from "./plugins/logging";
+import { GraphQLAPI } from "./plugins/graphql";
 
 async function init() {
   Logger.info("Creating Koa Server...");
@@ -27,7 +28,10 @@ async function init() {
     proxyIpHeader: "X-Forwarded-For",
   });
 
-  const supabase = createClient(Config.SUPABASE_URL, Config.SUPABASE_API_KEY);
+  const supabase = createClient(
+    Config.SUPABASE_URL,
+    Config.SUPABASE_PUBLISHABLE_KEY,
+  );
 
   const prisma = new PrismaClient();
 
@@ -66,6 +70,7 @@ async function init() {
     Weather,
     SSODebug,
     Logging,
+    GraphQLAPI,
   ];
 
   const setup = plugins.map((Plugin) => {

@@ -1,0 +1,22 @@
+type User {
+  id: ID!
+  email: String!
+  createdAt: String!
+  emailConfirmedAt: String
+}
+
+type Session {
+  accessToken: String!
+  refreshToken: String!
+  expiresAt: Int
+  user: User!
+}
+
+type Query {
+  me: User
+}
+
+type Mutation {
+  signup(email: String!, password: String!): Session
+  login(email: String!, password: String!): Session!
+}

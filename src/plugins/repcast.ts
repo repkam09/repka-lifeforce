@@ -67,10 +67,10 @@ export class RepCast extends LifeforcePlugin {
       const magnet = Buffer.from(ctx.params.magnet, "base64").toString();
 
       const instance = new Transmission({
-        port: Config.TRANSMISION_PORT,
+        port: Config.TRANSMISSION_PORT,
         host: Config.TRANSMISSION_HOST,
         username: Config.TRANSMISSION_USER,
-        password: Config.TRANSMISION_PASS,
+        password: Config.TRANSMISSION_PASS,
       });
 
       instance.addUrl(magnet, (err, result) => {
