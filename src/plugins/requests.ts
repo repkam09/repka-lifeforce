@@ -38,7 +38,7 @@ const CreateMediaRequestSchema = z.object({
   title: z.string().trim().min(1).max(500),
   author: optionalText(500),
   details: optionalText(4000),
-  sourceUrl: optionalText(2000).pipe(z.string().url().optional()),
+  sourceUrl: optionalText(2000).pipe(z.url({ protocol: /^https?$/ }).optional()),
   externalId: optionalText(200),
   requestedBy: z.string().trim().min(1).max(200),
   requesterId: optionalText(200),
@@ -204,7 +204,7 @@ function notFound(ctx: Context, next: Next) {
 function badRequest(ctx: Context, next: Next, error: z.ZodError) {
   Logger.warn(`MediaRequest bad request: ${ctx.method} ${ctx.url}`);
   ctx.status = 400;
-  ctx.body = { error: "Bad Request", issues: error.flatten() };
+  ctx.body = { error: "Bad Request", issues: z.flattenError(error) };
   return next();
 }
 
