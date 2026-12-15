@@ -14,7 +14,7 @@ export type LifeforcePluginEndpoint =
 
 export type LifeforceHTTPPluginEndpoint = {
   path: string;
-  type: "GET" | "POST";
+  type: "GET" | "POST" | "PATCH" | "DELETE";
   cacheTTL?: number;
   handler: KoaRouter.IMiddleware<any, any>;
   auth?: boolean;
