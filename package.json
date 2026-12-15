@@ -80,6 +80,7 @@
     "prisma": false,
     "@prisma/client": false,
     "@prisma/engines": false,
-    "protobufjs": false
+    "protobufjs": false,
+    "fsevents": false
   }
 }
