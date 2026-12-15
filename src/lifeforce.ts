@@ -18,6 +18,7 @@ import { createMCPServer } from "./mcp";
 import { SSODebug } from "./plugins/saml";
 import { sendAdminNotification } from "./utils/notification";
 import { Logging } from "./plugins/logging";
+import { MediaRequests } from "./plugins/requests";
 
 async function init() {
   Logger.info("Creating Koa Server...");
@@ -66,6 +67,7 @@ async function init() {
     Weather,
     SSODebug,
     Logging,
+    MediaRequests,
   ];
 
   const setup = plugins.map((Plugin) => {

@@ -23,3 +23,22 @@ model TempreatureClient {
     checkins  TempreatureCheckin[]
     deleted   Boolean              @default(false)
 }
+
+model MediaRequest {
+    id          String   @id @default(cuid())
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    type        String
+    title       String
+    author      String?
+    details     String?
+    sourceUrl   String?
+    externalId  String?
+    requestedBy String
+    requesterId String?
+    source      String   @default("manual")
+    status      String   @default("open")
+
+    @@index([status])
+    @@index([type])
+}
