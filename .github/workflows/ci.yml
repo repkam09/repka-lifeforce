@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # .npmrc sets strict-allow-scripts=true and Prisma's install scripts are denied in package.json allowScripts, so Prisma's generate step must be run explicitly.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npm run prisma:generate
+
+      # Deliberately not `npm run lint`, which uses `eslint --fix` and would hide problems in CI.
+      # Use npm scripts (not npx) so only the locked, locally installed tool versions are ever run.
+      - name: Lint
+        run: npm run lint:check
+
+      - name: Type check
+        run: npm run tsc:validate
+
+      # tsconfig.json excludes tests, so they get their own type check.
+      - name: Type check tests
+        run: npm run tsc:test
+
+      - name: Build
+        run: npm run tsc:emit
+
+      # Developers run tests with a real .env present (they copy .env.dev to .env). Prove the tests ignore it.
+      - name: Use .env.dev as .env
+        run: cp .env.dev .env
+
+      - name: Test
+        run: npm run test:coverage
+
+      # .env.dev points DATABASE_URL at data/lifeforce.sqlite, which must never be created: tests use their own temp database.
+      - name: Check tests did not touch the .env database
+        run: |
+          if find . -name 'lifeforce.sqlite*' -not -path './node_modules/*' | grep -q .; then
+            echo "Tests used DATABASE_URL from .env"; find . -name 'lifeforce.sqlite*' -not -path './node_modules/*'; exit 1
+          fi
+
+      # Shown on the workflow run's summary page. Runs even when tests fail so partial coverage is still visible.
+      - name: Coverage summary
+        if: ${{ !cancelled() }}
+        run: node scripts/coverage-summary.mjs >> "$GITHUB_STEP_SUMMARY"
